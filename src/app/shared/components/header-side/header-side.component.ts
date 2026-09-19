@@ -17,9 +17,7 @@ import { Subscription } from 'rxjs';
     imports: [
       CommonModule,
       RouterModule,
-      ...commonMaterialModules,
-      TranslateModule,
-      SearchModule
+      ...commonMaterialModules
     ]
 })
 export class HeaderSideComponent implements OnInit, OnDestroy {

@@ -4,7 +4,6 @@ import { NavigationEnd, NavigationStart, Router, RouterModule } from '@angular/r
 import { Subscription } from "rxjs";
 import { LayoutService } from '../../../services/layout.service';
 import { JwtAuthService } from '../../../services/auth/jwt-auth.service';
-import { CustomizerComponent } from '../../customizer/customizer.component';
 import { HorizontalLayoutComponent } from '../horizontal-layout/horizontal-layout.component';
 import { VerticalLayoutComponent } from '../vertical-layout/vertical-layout.component';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
@@ -18,7 +17,6 @@ import { MatProgressBarModule } from '@angular/material/progress-bar';
       RouterModule,
       HorizontalLayoutComponent,
       VerticalLayoutComponent,
-      CustomizerComponent,
       MatProgressBarModule
     ]
 })

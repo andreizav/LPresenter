@@ -1,81 +1,130 @@
-<div class="p-1">
-  <div class="flex items-center justify-between pb-3 border-b border-divider mb-4">
-    <h2 mat-dialog-title class="!m-0 text-lg font-semibold flex items-center gap-2 text-primary">
-      <mat-icon>add_box</mat-icon>
-      Add GitHub Project
-    </h2>
-    <button mat-icon-button mat-dialog-close class="text-gray-400 hover:text-gray-600">
+<div class="add-project-dialog p-6 max-w-lg w-full bg-white dark:bg-slate-900 rounded-2xl text-slate-800 dark:text-slate-100">
+  <!-- Header -->
+  <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-200 dark:border-slate-800">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-500 to-purple-600 flex items-center justify-center text-white shadow-md shadow-indigo-500/20">
+        <mat-icon class="text-xl">add_to_photos</mat-icon>
+      </div>
+      <div>
+        <h2 class="text-lg font-bold tracking-tight text-slate-900 dark:text-white m-0">Add GitHub Project</h2>
+        <p class="text-xs text-slate-500 dark:text-slate-400 m-0">Clone and integrate a repository into LPresenter</p>
+      </div>
+    </div>
+    <button mat-icon-button mat-dialog-close class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors">
       <mat-icon>close</mat-icon>
     </button>
   </div>
 
   @if (isSubmitting()) {
-    <mat-progress-bar mode="indeterminate" class="mb-4"></mat-progress-bar>
-  }
-
-  @if (errorText()) {
-    <div class="mb-4 p-3 rounded-lg bg-red-50 text-red-700 text-sm border border-red-200 flex items-center gap-2">
-      <mat-icon class="text-base">error_outline</mat-icon>
-      <span>{{ errorText() }}</span>
+    <div class="mb-4">
+      <mat-progress-bar mode="indeterminate" class="rounded-full overflow-hidden"></mat-progress-bar>
     </div>
   }
 
-  <form [formGroup]="projectForm" (ngSubmit)="onSubmit()">
-    <mat-dialog-content class="!p-0 flex flex-col gap-4">
-      <mat-form-field appearance="outline" class="w-full">
-        <mat-label>GitHub Repository URL</mat-label>
-        <input 
-          matInput 
-          formControlName="githubUrl" 
+  @if (errorText()) {
+    <div class="mb-5 p-3.5 rounded-xl bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 text-sm border border-rose-200 dark:border-rose-800/60 flex items-start gap-2.5">
+      <mat-icon class="text-rose-500 text-lg mt-0.5 shrink-0">error_outline</mat-icon>
+      <div class="leading-snug">{{ errorText() }}</div>
+    </div>
+  }
+
+  <form [formGroup]="projectForm" (ngSubmit)="onSubmit()" class="flex flex-col gap-4">
+    <!-- Field 1: GitHub URL -->
+    <div class="flex flex-col gap-1.5">
+      <label for="githubUrl" class="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 flex items-center gap-1.5">
+        <span>GitHub Repository URL</span>
+        <span class="text-rose-500">*</span>
+      </label>
+      <div class="relative flex items-center">
+        <mat-icon class="absolute left-3 text-slate-400 dark:text-slate-500 pointer-events-none text-lg">link</mat-icon>
+        <input
+          id="githubUrl"
+          type="url"
+          formControlName="githubUrl"
           placeholder="https://github.com/owner/repository"
           autocomplete="off"
+          class="w-full pl-10 pr-4 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800/90 text-slate-900 dark:text-slate-100 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500 transition-all placeholder:text-slate-400"
+          [class.border-rose-500]="projectForm.controls.githubUrl.touched && projectForm.controls.githubUrl.invalid"
         />
-        <mat-icon matSuffix class="text-gray-400">link</mat-icon>
-        @if (projectForm.controls.githubUrl.hasError('required')) {
-          <mat-error>GitHub URL is required</mat-error>
-        }
-        @if (projectForm.controls.githubUrl.hasError('pattern')) {
-          <mat-error>Enter a valid repository URL (e.g. https://github.com/owner/repo)</mat-error>
-        }
-      </mat-form-field>
+      </div>
+      @if (projectForm.controls.githubUrl.touched && projectForm.controls.githubUrl.hasError('required')) {
+        <span class="text-xs text-rose-500 font-medium flex items-center gap-1">
+          <mat-icon class="text-xs !w-3.5 !h-3.5">error</mat-icon> GitHub URL is required
+        </span>
+      }
+      @if (projectForm.controls.githubUrl.touched && projectForm.controls.githubUrl.hasError('pattern')) {
+        <span class="text-xs text-rose-500 font-medium flex items-center gap-1">
+          <mat-icon class="text-xs !w-3.5 !h-3.5">error</mat-icon> Enter a valid repository URL (e.g. https://github.com/owner/repo)
+        </span>
+      }
+    </div>
 
-      <mat-form-field appearance="outline" class="w-full">
-        <mat-label>Project Name (Optional)</mat-label>
-        <input 
-          matInput 
-          formControlName="name" 
-          placeholder="Auto-parsed from URL if left empty"
+    <!-- Field 2: Project Name -->
+    <div class="flex flex-col gap-1.5">
+      <div class="flex items-center justify-between">
+        <label for="projectName" class="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300">
+          Project Name
+        </label>
+        <span class="text-[11px] text-slate-400 dark:text-slate-500">Optional</span>
+      </div>
+      <div class="relative flex items-center">
+        <mat-icon class="absolute left-3 text-slate-400 dark:text-slate-500 pointer-events-none text-lg">label_outline</mat-icon>
+        <input
+          id="projectName"
+          type="text"
+          formControlName="name"
+          placeholder="Auto-parsed from repository if empty"
           autocomplete="off"
+          class="w-full pl-10 pr-4 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800/90 text-slate-900 dark:text-slate-100 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500 transition-all placeholder:text-slate-400"
         />
-        <mat-icon matSuffix class="text-gray-400">label_outline</mat-icon>
-        <mat-hint>If empty, the name will be parsed from the repository name.</mat-hint>
-      </mat-form-field>
+      </div>
+      <span class="text-[11px] text-slate-500 dark:text-slate-400">
+        If left empty, the name is extracted from the repository URL.
+      </span>
+    </div>
 
-      <mat-form-field appearance="outline" class="w-full">
-        <mat-label>Database Name (Optional)</mat-label>
-        <input 
-          matInput 
-          formControlName="dbName" 
+    <!-- Field 3: Database Name -->
+    <div class="flex flex-col gap-1.5">
+      <div class="flex items-center justify-between">
+        <label for="dbName" class="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300">
+          Database Name
+        </label>
+        <span class="text-[11px] text-slate-400 dark:text-slate-500">Optional</span>
+      </div>
+      <div class="relative flex items-center">
+        <mat-icon class="absolute left-3 text-slate-400 dark:text-slate-500 pointer-events-none text-lg">storage</mat-icon>
+        <input
+          id="dbName"
+          type="text"
+          formControlName="dbName"
           placeholder="e.g. israel_lpg"
           autocomplete="off"
+          class="w-full pl-10 pr-4 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800/90 text-slate-900 dark:text-slate-100 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500 transition-all placeholder:text-slate-400"
         />
-        <mat-icon matSuffix class="text-gray-400">storage</mat-icon>
-        <mat-hint>Auto-detected from repo config / PostgreSQL if left empty.</mat-hint>
-      </mat-form-field>
-    </mat-dialog-content>
+      </div>
+      <span class="text-[11px] text-slate-500 dark:text-slate-400">
+        PostgreSQL database name. Auto-detected from project config if left empty.
+      </span>
+    </div>
 
-    <mat-dialog-actions align="end" class="!px-0 !pt-5 !pb-1 mt-4 border-t border-divider gap-2">
-      <button mat-button mat-dialog-close type="button" [disabled]="isSubmitting()">Cancel</button>
+    <!-- Actions -->
+    <div class="flex items-center justify-end gap-3 pt-4 mt-2 border-t border-slate-200 dark:border-slate-800">
       <button 
-        mat-flat-button 
-        color="primary" 
+        type="button" 
+        mat-dialog-close 
+        [disabled]="isSubmitting()"
+        class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors disabled:opacity-50"
+      >
+        Cancel
+      </button>
+      <button 
         type="submit" 
         [disabled]="projectForm.invalid || isSubmitting()"
-        class="flex items-center gap-1 shadow-sm"
+        class="px-5 py-2 rounded-xl text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 active:scale-[0.98] transition-all shadow-md shadow-indigo-500/25 flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed disabled:shadow-none"
       >
-        <mat-icon>save</mat-icon>
-        <span>{{ isSubmitting() ? 'Adding...' : 'Add Project' }}</span>
+        <mat-icon class="text-base !w-4 !h-4">save</mat-icon>
+        <span>{{ isSubmitting() ? 'Adding Project...' : 'Add Project' }}</span>
       </button>
-    </mat-dialog-actions>
+    </div>
   </form>
 </div>

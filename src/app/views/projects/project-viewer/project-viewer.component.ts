@@ -30,11 +30,17 @@ import { GithubProject } from '../../../shared/models/project.model';
     }
 
     .viewer-card {
-      background: var(--bg-card, #141a29);
-      border: 1px solid var(--divider, rgba(255,255,255,0.08));
+      background: rgb(var(--bg-card, 255, 255, 255));
+      border: 1px solid rgba(var(--fg-divider, 226, 232, 240), 0.8);
       border-radius: 14px;
       overflow: hidden;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    :host-context(.Ltemplate-navy-dark) .viewer-card {
+      background: #0f172a;
+      border-color: #1e293b;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
     }
 
     .viewer-toolbar {
@@ -42,9 +48,14 @@ import { GithubProject } from '../../../shared/models/project.model';
       align-items: center;
       justify-content: space-between;
       padding: 12px 18px;
-      background: var(--bg-card-header, #192033);
-      border-bottom: 1px solid var(--divider, rgba(255,255,255,0.08));
+      background: rgba(var(--bg-card, 255, 255, 255), 0.98);
+      border-bottom: 1px solid rgba(var(--fg-divider, 226, 232, 240), 0.8);
       gap: 12px;
+    }
+
+    :host-context(.Ltemplate-navy-dark) .viewer-toolbar {
+      background: #1e293b;
+      border-bottom-color: #334155;
     }
 
     .toolbar-left {
@@ -64,11 +75,15 @@ import { GithubProject } from '../../../shared/models/project.model';
     .project-name {
       font-size: 16px;
       font-weight: 700;
-      color: #f8fafc;
+      color: #0f172a;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
       max-width: 320px;
+    }
+
+    :host-context(.Ltemplate-navy-dark) .project-name {
+      color: #f8fafc;
     }
 
     .status-badge {
@@ -84,15 +99,27 @@ import { GithubProject } from '../../../shared/models/project.model';
     }
 
     .status-running {
-      background: rgba(52, 211, 153, 0.12);
+      background: #ecfdf5;
+      color: #047857;
+      border: 1px solid #a7f3d0;
+    }
+
+    :host-context(.Ltemplate-navy-dark) .status-running {
+      background: rgba(16, 185, 129, 0.15);
       color: #34d399;
-      border: 1px solid rgba(52, 211, 153, 0.25);
+      border-color: rgba(52, 211, 153, 0.3);
     }
 
     .status-stopped {
-      background: rgba(251, 191, 36, 0.12);
+      background: #fffbeb;
+      color: #b45309;
+      border: 1px solid #fde68a;
+    }
+
+    :host-context(.Ltemplate-navy-dark) .status-stopped {
+      background: rgba(245, 158, 11, 0.15);
       color: #fbbf24;
-      border: 1px solid rgba(251, 191, 36, 0.25);
+      border-color: rgba(251, 191, 36, 0.3);
     }
 
     .status-dot {
@@ -102,12 +129,12 @@ import { GithubProject } from '../../../shared/models/project.model';
     }
 
     .status-dot.running {
-      background: #34d399;
+      background: #10b981;
       animation: pulse 2s infinite;
     }
 
     .status-dot.stopped {
-      background: #fbbf24;
+      background: #f59e0b;
     }
 
     .port-pill {
@@ -116,9 +143,15 @@ import { GithubProject } from '../../../shared/models/project.model';
       font-weight: 600;
       padding: 2px 8px;
       border-radius: 6px;
-      background: rgba(59, 130, 246, 0.12);
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+    }
+
+    :host-context(.Ltemplate-navy-dark) .port-pill {
+      background: rgba(59, 130, 246, 0.15);
       color: #60a5fa;
-      border: 1px solid rgba(59, 130, 246, 0.25);
+      border-color: rgba(96, 165, 250, 0.3);
     }
 
     .iframe-wrapper {
@@ -137,7 +170,7 @@ import { GithubProject } from '../../../shared/models/project.model';
       width: 100%;
       height: 100%;
       border: none;
-      background: #0b0f19;
+      background: #ffffff;
     }
 
     .stopped-overlay {
@@ -147,9 +180,13 @@ import { GithubProject } from '../../../shared/models/project.model';
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      background: rgba(11, 15, 25, 0.95);
+      background: #f8fafc;
       gap: 16px;
       z-index: 10;
+    }
+
+    :host-context(.Ltemplate-navy-dark) .stopped-overlay {
+      background: #0f172a;
     }
 
     .stopped-overlay mat-icon {
@@ -157,12 +194,16 @@ import { GithubProject } from '../../../shared/models/project.model';
       width: 56px;
       height: 56px;
       color: #64748b;
-      opacity: 0.6;
+      opacity: 0.8;
     }
 
     .stopped-overlay p {
-      color: #94a3b8;
+      color: #475569;
       font-size: 14px;
+    }
+
+    :host-context(.Ltemplate-navy-dark) .stopped-overlay p {
+      color: #94a3b8;
     }
 
     .loading-overlay {
@@ -172,15 +213,23 @@ import { GithubProject } from '../../../shared/models/project.model';
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      background: rgba(11, 15, 25, 0.85);
+      background: rgba(255, 255, 255, 0.85);
       gap: 16px;
       z-index: 10;
       pointer-events: none;
     }
 
+    :host-context(.Ltemplate-navy-dark) .loading-overlay {
+      background: rgba(15, 23, 42, 0.85);
+    }
+
     .loading-overlay p {
-      color: #94a3b8;
+      color: #475569;
       font-size: 13px;
+    }
+
+    :host-context(.Ltemplate-navy-dark) .loading-overlay p {
+      color: #94a3b8;
     }
 
     @keyframes pulse {

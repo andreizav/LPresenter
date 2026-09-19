@@ -21,8 +21,7 @@ import { commonMaterialModules } from 'app/shared/material-imports';
     imports: [
       CommonModule,
       RouterModule,
-      ...commonMaterialModules,
-      TranslateModule
+      ...commonMaterialModules
     ]
 })
 export class HeaderTopComponent implements OnInit, OnDestroy {

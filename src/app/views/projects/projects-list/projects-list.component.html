@@ -82,7 +82,7 @@
                       Added {{ project.created_at | date:'mediumDate' }}
                     </span>
                     @if (project.db_name) {
-                      <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-purple-500/10 text-purple-400 border border-purple-500/20 flex items-center gap-1" [matTooltip]="'PostgreSQL DB: ' + project.db_name">
+                      <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-purple-50 dark:bg-purple-950/40 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800/40 flex items-center gap-1" [matTooltip]="'PostgreSQL DB: ' + project.db_name">
                         <mat-icon class="!text-[12px] !w-3 !h-3 !leading-none">storage</mat-icon>
                         <span>{{ project.db_name }}</span>
                       </span>
@@ -94,7 +94,7 @@
               <!-- Status Chip + Port Pill -->
               <div class="flex items-center gap-1.5 flex-shrink-0">
                 @if (project.status === 'running' && project.port) {
-                  <span class="text-[11px] font-mono font-bold px-2 py-0.5 rounded bg-blue-500/10 text-blue-400 border border-blue-500/20">
+                  <span class="text-[11px] font-mono font-bold px-2 py-0.5 rounded bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800/40">
                     :{{ project.port }}
                   </span>
                 }

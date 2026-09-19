@@ -22,26 +22,13 @@ import { MatListModule } from '@angular/material/list';
 export class NotificationsComponent implements OnInit {
   @Input() notificPanel;
 
-  // Dummy notifications
   notifications = [{
-    message: 'New contact added',
-    icon: 'assignment_ind',
-    time: '1 min ago',
-    route: '/inbox',
-    color: 'primary'
-  }, {
-    message: 'New message',
-    icon: 'chat',
-    time: '4 min ago',
-    route: '/chat',
-    color: 'accent'
-  }, {
-    message: 'Production release v4.2 deployed',
+    message: 'LPresenter system ready',
     icon: 'verified',
-    time: '12 min ago',
-    route: '/charts',
+    time: 'Just now',
+    route: '/projects',
     color: 'primary'
-  }]
+  }];
 
   constructor(private router: Router) {}
 

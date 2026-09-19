@@ -26,7 +26,8 @@ import { GithubProjectCreate } from '../../../shared/models/project.model';
     MatIconModule,
     MatProgressBarModule
   ],
-  templateUrl: './add-project-dialog.component.html'
+  templateUrl: './add-project-dialog.component.html',
+  styleUrls: ['./add-project-dialog.component.scss']
 })
 export class AddProjectDialogComponent {
   private dialogRef = inject(MatDialogRef<AddProjectDialogComponent>);

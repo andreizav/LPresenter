@@ -69,3 +69,40 @@ async def init_db():
         await conn.execute(text("ALTER TABLE projects ADD COLUMN IF NOT EXISTS port INTEGER;"))
         await conn.execute(text("ALTER TABLE projects ADD COLUMN IF NOT EXISTS preview_url VARCHAR(512);"))
         await conn.execute(text("ALTER TABLE projects ADD COLUMN IF NOT EXISTS db_name VARCHAR(255);"))
+
+    # Seed default users if they don't exist
+    try:
+        from models import User
+        from routers.auth import hash_password
+        from sqlalchemy import select
+
+        async with AsyncSessionLocal() as session:
+            stmt = select(User).where(User.email.in_(["admin@lpresenter.io", "demo@lpresenter.io"]))
+            res = await session.execute(stmt)
+            existing_emails = {u.email for u in res.scalars().all()}
+
+            if "admin@lpresenter.io" not in existing_emails:
+                admin_user = User(
+                    email="admin@lpresenter.io",
+                    display_name="LPresenter Admin",
+                    hashed_password=hash_password("admin123"),
+                    role="admin",
+                    avatar_url="assets/images/face-7.jpg"
+                )
+                session.add(admin_user)
+
+            if "demo@lpresenter.io" not in existing_emails:
+                demo_user = User(
+                    email="demo@lpresenter.io",
+                    display_name="Demo User",
+                    hashed_password=hash_password("demo123"),
+                    role="user",
+                    avatar_url="assets/images/face-7.jpg"
+                )
+                session.add(demo_user)
+
+            await session.commit()
+    except Exception as e:
+        import logging
+        logging.getLogger("uvicorn.error").warning(f"Error seeding default users: {e}")
+

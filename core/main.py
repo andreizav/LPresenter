@@ -6,6 +6,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from database import init_db
 from routers.projects import router as projects_router
+from routers.auth import router as auth_router
 
 logger = logging.getLogger("uvicorn.error")
 
@@ -44,6 +45,7 @@ app.add_middleware(
 )
 
 app.include_router(projects_router)
+app.include_router(auth_router)
 
 @app.exception_handler(Exception)
 async def global_exception_handler(request: Request, exc: Exception):
@@ -58,5 +60,5 @@ async def root():
     return {
         "message": "LPresenter API is running",
         "docs": "/docs",
-        "endpoints": ["/api/projects"]
+        "endpoints": ["/api/projects", "/api/auth"]
     }

@@ -26,6 +26,10 @@ export class LocalStoreService {
     }
   }
 
+  public removeItem(key: string) {
+    this.ls.removeItem(key);
+  }
+
   public clear() {
     this.ls.clear();
   }

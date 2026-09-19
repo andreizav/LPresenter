@@ -1,0 +1,79 @@
+@use "../variables" as *;
+
+// ==========================================================================
+// NOTIFICATIONS PANEL & MAT-SIDENAV / MAT-DRAWER STYLING
+// Eliminates transparency for notification drawers and all sidenav overlays
+// ==========================================================================
+
+mat-sidenav,
+.mat-sidenav,
+mat-drawer,
+.mat-drawer {
+  background-color: rgb(var(--bg-card, 255, 255, 255)) !important;
+  color: rgb(var(--fg-base, 15, 23, 42)) !important;
+
+  &.mat-drawer-end {
+    border-left: 1px solid rgba(var(--fg-divider, 226, 232, 240), 0.8) !important;
+    box-shadow: -8px 0 32px rgba(0, 0, 0, 0.22) !important;
+  }
+
+  &.mat-drawer-side {
+    border-right: 1px solid rgba(var(--fg-divider, 226, 232, 240), 0.8) !important;
+  }
+}
+
+.nofication-panel,
+.notification-panel,
+app-notifications {
+  display: flex;
+  flex-direction: column;
+  min-width: 280px;
+  max-width: 340px;
+  height: 100%;
+  background-color: rgb(var(--bg-card, 255, 255, 255)) !important;
+  color: rgb(var(--fg-base, 15, 23, 42)) !important;
+}
+
+app-notifications {
+  .mat-bg-primary {
+    background-color: rgb(var(--color-primary, 15, 23, 76)) !important;
+    color: #ffffff !important;
+    padding: 16px 20px !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+
+    h6 {
+      color: #ffffff !important;
+      font-weight: 600;
+      font-size: 1rem;
+      letter-spacing: 0.025em;
+    }
+  }
+
+  .flex-col {
+    background-color: rgb(var(--bg-card, 255, 255, 255)) !important;
+  }
+
+  a {
+    color: rgb(var(--fg-base, 15, 23, 42)) !important;
+    border-bottom: 1px solid rgba(var(--fg-divider, 226, 232, 240), 0.6);
+    transition: background-color 0.15s ease;
+    text-decoration: none !important;
+
+    &:hover {
+      background-color: rgba(var(--bg-hover, 241, 245, 249), 0.95) !important;
+    }
+
+    h4 {
+      color: rgb(var(--fg-base, 15, 23, 42)) !important;
+      font-size: 0.875rem;
+    }
+
+    small {
+      color: rgb(var(--fg-secondary, 100, 116, 139)) !important;
+    }
+  }
+
+  .text-secondary {
+    color: rgb(var(--fg-secondary, 100, 116, 139)) !important;
+  }
+}

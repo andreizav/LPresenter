@@ -1,0 +1,105 @@
+<div class="viewer-card">
+  <!-- Toolbar -->
+  <div class="viewer-toolbar">
+    <div class="toolbar-left">
+      <button mat-icon-button (click)="goBack()" matTooltip="Back to Projects">
+        <mat-icon>arrow_back</mat-icon>
+      </button>
+
+      @if (project(); as p) {
+        <span class="project-name">{{ p.name }}</span>
+        
+        <span class="status-badge" [class.status-running]="p.status === 'running'" [class.status-stopped]="p.status !== 'running'">
+          <span class="status-dot" [class.running]="p.status === 'running'" [class.stopped]="p.status !== 'running'"></span>
+          {{ p.status }}
+        </span>
+
+        @if (p.port) {
+          <span class="port-pill">:{{ p.port }}</span>
+        }
+
+        @if (p.db_name) {
+          <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-purple-500/10 text-purple-400 border border-purple-500/20 flex items-center gap-1">
+            <mat-icon class="!text-[12px] !w-3 !h-3 !leading-none">storage</mat-icon>
+            <span>{{ p.db_name }}</span>
+          </span>
+        }
+      }
+    </div>
+
+    <div class="toolbar-right">
+      @if (project(); as p) {
+        @if (p.status === 'running') {
+          <button mat-icon-button (click)="reloadIframe()" matTooltip="Reload Preview">
+            <mat-icon>refresh</mat-icon>
+          </button>
+
+          <button mat-icon-button (click)="openExternal()" matTooltip="Open in Standalone Tab">
+            <mat-icon>open_in_new</mat-icon>
+          </button>
+
+          <button mat-stroked-button color="warn" (click)="stopProject()" [disabled]="isActionLoading()">
+            @if (isActionLoading()) {
+              <mat-spinner diameter="16" class="mr-1.5"></mat-spinner>
+            } @else {
+              <mat-icon>stop</mat-icon>
+            }
+            <span>Stop</span>
+          </button>
+        } @else {
+          <button mat-flat-button color="primary" (click)="startProject()" [disabled]="isActionLoading()">
+            @if (isActionLoading()) {
+              <mat-spinner diameter="16" class="mr-1.5"></mat-spinner>
+            } @else {
+              <mat-icon>play_arrow</mat-icon>
+            }
+            <span>Start</span>
+          </button>
+        }
+
+        <a mat-icon-button [href]="p.github_url" target="_blank" rel="noopener noreferrer" matTooltip="View on GitHub">
+          <mat-icon>code</mat-icon>
+        </a>
+      }
+
+    </div>
+  </div>
+
+  <!-- Preview Area -->
+  <div class="iframe-wrapper">
+    @if (project(); as p) {
+      @if (p.status === 'running' && safeUrl()) {
+        <iframe 
+          [src]="safeUrl()!" 
+          (load)="onIframeLoaded()"
+          sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-modals allow-downloads"
+          allow="geolocation; microphone; camera; midi; encrypted-media; usb; xr-spatial-tracking; fullscreen; clipboard-read; clipboard-write; display-capture"
+        ></iframe>
+
+        @if (iframeLoading()) {
+          <div class="loading-overlay">
+            <mat-spinner diameter="36"></mat-spinner>
+            <p>Loading preview…</p>
+          </div>
+        }
+      } @else {
+        <div class="stopped-overlay">
+          <mat-icon>cloud_off</mat-icon>
+          <p>Project container is stopped. Click <strong>Start</strong> to launch the live runtime.</p>
+          <button mat-flat-button color="primary" (click)="startProject()" [disabled]="isActionLoading()">
+            @if (isActionLoading()) {
+              <mat-spinner diameter="18" class="mr-2"></mat-spinner>
+            }
+            <mat-icon>play_arrow</mat-icon>
+            <span>Start Project</span>
+          </button>
+        </div>
+      }
+    } @else {
+      <div class="loading-overlay">
+        <mat-spinner diameter="40"></mat-spinner>
+        <p>Loading project details…</p>
+      </div>
+    }
+  </div>
+</div>

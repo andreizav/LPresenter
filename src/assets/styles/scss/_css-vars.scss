@@ -1,0 +1,121 @@
+@use "variables" as *;
+@use "color-tokens" as colors;
+@use "sass:color";
+@use "sass:meta";
+@use "sass:map";
+
+// ==========================================================================
+// HELPER MIXINS & FUNCTIONS
+// ==========================================================================
+@function get-rgb($color) {
+    @return color.channel($color, "red", $space: rgb),
+    color.channel($color, "green", $space: rgb),
+    color.channel($color, "blue", $space: rgb);
+}
+
+// ==========================================================================
+// CSS CUSTOM PROPERTIES
+// ==========================================================================
+
+// This section is used to define CSS variables from the tokens above
+// These variables will be accessible to both SCSS and JS
+
+
+// Generate variables for root
+:root {
+    // Typography variables
+    --font-family: #{$font-family};
+    --font-family-fallback: #{$font-family-fallback};
+    --font-family-base: #{$font-family}, #{$font-family-fallback};
+    --font-family-mono: #{$font-family-mono};
+
+    // Shadow variables
+    --shadow-1: #{$shadow-1};
+    --shadow-2: #{$shadow-2};
+    --shadow-3: #{$shadow-3};
+    --shadow-4: #{$shadow-4};
+    --shadow-5: #{$shadow-5};
+
+    // Card variables
+    --card-rounded: #{$card-rounded};
+
+    // Light theme neutral colors
+    @each $key, $value in colors.$slate {
+        --slate-#{$key}: #{get-rgb($value)};
+    }
+}
+
+// Generate all color variants for each theme
+// Default Light Theme (Navy)
+:root,
+.Ltemplate-navy {
+
+    // Set semantic colors from light theme
+    @each $key, $value in colors.$light-theme-colors {
+        @if meta.type-of($value)=="color" {
+            --#{$key}: #{get-rgb($value)};
+        }
+
+        @else {
+            --#{$key}: #{$value};
+        }
+    }
+
+    // Material MDC container tokens (Light)
+    --mat-menu-container-color: #ffffff;
+    --mat-sys-surface-container: #ffffff;
+    --mat-sys-surface: #ffffff;
+    --mat-sidenav-container-background-color: #ffffff;
+    --mat-select-panel-background-color: #ffffff;
+    --mat-autocomplete-background-color: #ffffff;
+    --mat-dialog-container-color: #ffffff;
+    --mat-card-container-color: #ffffff;
+    --mat-fab-container-color: #{map.get(colors.$light-theme-colors, color-primary)};
+    --mat-fab-small-container-color: #{map.get(colors.$light-theme-colors, color-primary)};
+    --mdc-fab-container-color: #{map.get(colors.$light-theme-colors, color-primary)};
+}
+
+// Default Dark Theme (Navy Dark)
+.Ltemplate-navy-dark {
+
+    // Dark theme semantic colors
+    @each $key, $value in colors.$dark-theme-colors {
+        @if meta.type-of($value)=="color" {
+            --#{$key}: #{get-rgb($value)};
+        }
+
+        @else {
+            --#{$key}: #{$value};
+        }
+    }
+
+    // Material MDC container tokens (Dark)
+    --mat-menu-container-color: #{map.get(colors.$slate, 900)};
+    --mat-sys-surface-container: #{map.get(colors.$slate, 900)};
+    --mat-sys-surface: #{map.get(colors.$slate, 900)};
+    --mat-sidenav-container-background-color: #{map.get(colors.$slate, 900)};
+    --mat-select-panel-background-color: #{map.get(colors.$slate, 900)};
+    --mat-autocomplete-background-color: #{map.get(colors.$slate, 900)};
+    --mat-dialog-container-color: #{map.get(colors.$slate, 900)};
+    --mat-card-container-color: #{map.get(colors.$slate, 900)};
+    --mat-fab-container-color: #{map.get(colors.$dark-theme-colors, color-primary)};
+    --mat-fab-small-container-color: #{map.get(colors.$dark-theme-colors, color-primary)};
+    --mdc-fab-container-color: #{map.get(colors.$dark-theme-colors, color-primary)};
+}
+
+// Sidebar Theme Colors
+.sidebar-dark {
+    --sidebar-text: 255, 255, 255;
+    --sidebar-bg: #{get-rgb(map.get(colors.$slate, 900))};
+    --bg-hover: #{get-rgb(map.get(colors.$slate, 950))};
+    --fg-divider: #{get-rgb(map.get(colors.$slate, 700))};
+    --mat-divider-color: #{map.get(colors.$slate, 700)};
+}
+
+.sidebar-light {
+    --sidebar-text: 0, 0, 0;
+    --sidebar-bg: 255, 255, 255;
+    --bg-hover: #{get-rgb(map.get(colors.$slate, 200))};
+    --fg-divider: #{get-rgb(map.get(colors.$slate, 200))};
+    --mat-divider-color: #{map.get(colors.$slate, 200)};
+}

@@ -1,0 +1,140 @@
+<svg width="500" height="425" viewBox="0 0 500 425" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Background Glow Gradients -->
+    <linearGradient id="bgGrad" x1="50" y1="40" x2="450" y2="380" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4F46E5" stop-opacity="0.18"/>
+      <stop offset="50%" stop-color="#8B5CF6" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#EC4899" stop-opacity="0.22"/>
+    </linearGradient>
+    <linearGradient id="primaryGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6366F1"/>
+      <stop offset="100%" stop-color="#8B5CF6"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EC4899"/>
+      <stop offset="100%" stop-color="#F43F5E"/>
+    </linearGradient>
+    <linearGradient id="cyanGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06B6D4"/>
+      <stop offset="100%" stop-color="#3B82F6"/>
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#F8FAFC" stop-opacity="0.85"/>
+    </linearGradient>
+    <linearGradient id="hairGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E1B4B"/>
+      <stop offset="100%" stop-color="#312E81"/>
+    </linearGradient>
+    <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4F46E5"/>
+      <stop offset="100%" stop-color="#7C3AED"/>
+    </linearGradient>
+    <!-- Soft Shadows -->
+    <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="16" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+    <filter id="cardShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#1E1B4B" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+
+  <!-- Atmospheric Aura -->
+  <path d="M430 210C430 310 350 395 245 395C140 395 70 320 70 210C70 100 155 45 255 45C355 45 430 110 430 210Z" fill="url(#bgGrad)" filter="url(#softGlow)"/>
+  
+  <!-- Orbiting Concentric Rings -->
+  <circle cx="250" cy="220" r="165" stroke="url(#primaryGrad)" stroke-width="1.5" stroke-dasharray="8 6" opacity="0.4"/>
+  <circle cx="250" cy="220" r="125" stroke="url(#cyanGrad)" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.35"/>
+
+  <!-- Floating UI Card 1: Analytics Growth (Top Left) -->
+  <g filter="url(#cardShadow)">
+    <rect x="55" y="80" width="135" height="90" rx="14" fill="url(#cardGrad)" stroke="#E2E8F0" stroke-width="1.2"/>
+    <circle cx="75" cy="100" r="6" fill="#10B981"/>
+    <rect x="88" y="96" width="55" height="8" rx="4" fill="#E2E8F0"/>
+    <!-- Sparkline -->
+    <path d="M72 145L95 132L115 138L140 118L165 125" stroke="url(#primaryGrad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <circle cx="165" cy="125" r="4.5" fill="#6366F1"/>
+    <circle cx="165" cy="125" r="8" stroke="#6366F1" stroke-width="1.5" opacity="0.4"/>
+  </g>
+
+  <!-- Floating UI Card 2: Security & Identity (Top Right) -->
+  <g filter="url(#cardShadow)">
+    <rect x="320" y="65" width="130" height="85" rx="14" fill="url(#cardGrad)" stroke="#E2E8F0" stroke-width="1.2"/>
+    <!-- Shield Icon -->
+    <rect x="336" y="80" width="28" height="28" rx="8" fill="url(#accentGrad)"/>
+    <path d="M350 87L357 91V96C357 101 353 104 350 105C347 104 343 101 343 96V91L350 87Z" fill="white"/>
+    <rect x="372" y="85" width="60" height="7" rx="3.5" fill="#0F172A" opacity="0.8"/>
+    <rect x="372" y="98" width="40" height="5" rx="2.5" fill="#94A3B8"/>
+    <!-- Toggle Switch -->
+    <rect x="336" y="122" width="98" height="12" rx="6" fill="#EEF2F6"/>
+    <rect x="336" y="122" width="65" height="12" rx="6" fill="url(#primaryGrad)"/>
+  </g>
+
+  <!-- Floating UI Card 3: Metrics Widget (Bottom Right) -->
+  <g filter="url(#cardShadow)">
+    <rect x="335" y="275" width="120" height="70" rx="12" fill="url(#cardGrad)" stroke="#E2E8F0" stroke-width="1.2"/>
+    <rect x="350" y="290" width="30" height="30" rx="8" fill="url(#cyanGrad)"/>
+    <path d="M360 310L365 301L370 307" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <rect x="388" y="295" width="50" height="8" rx="4" fill="#0F172A" opacity="0.85"/>
+    <rect x="388" y="309" width="35" height="6" rx="3" fill="#10B981"/>
+  </g>
+
+  <!-- Character: Meditating / Zen Creator -->
+  <!-- Shadow Under Body -->
+  <ellipse cx="250" cy="375" rx="85" ry="14" fill="#1E1B4B" opacity="0.12"/>
+  
+  <!-- Crossed Legs (Lotus Position) -->
+  <path d="M175 355C175 330 205 320 250 320C295 320 325 330 325 355C320 372 285 375 250 375C215 375 180 372 175 355Z" fill="url(#bodyGrad)"/>
+  
+  <!-- Torso & Dress -->
+  <path d="M225 240L210 335C225 340 275 340 290 335L275 240Z" fill="url(#bodyGrad)"/>
+  <path d="M225 240C225 220 238 215 250 215C262 215 275 220 275 240L282 290C265 295 235 295 218 290L225 240Z" fill="#818CF8"/>
+  
+  <!-- Left Arm (Folded in calm meditation gesture) -->
+  <path d="M222 235L190 280C185 290 195 305 210 305L225 300" stroke="#FBBF24" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <!-- Right Arm (Calm gesture) -->
+  <path d="M278 235L310 280C315 290 305 305 290 305L275 300" stroke="#FBBF24" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+
+  <!-- Neck -->
+  <rect x="244" y="195" width="12" height="22" rx="6" fill="#FBBF24"/>
+
+  <!-- Head & Face -->
+  <circle cx="250" cy="180" r="24" fill="#FDE68A"/>
+  <!-- Serene Closed Eyes -->
+  <path d="M242 181C242 183 245 184 246 184" stroke="#78350F" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M254 181C254 183 257 184 258 184" stroke="#78350F" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M247 190C249 192 251 192 253 190" stroke="#DC2626" stroke-width="1.5" stroke-linecap="round"/>
+
+  <!-- Modern Hair (Chic Bun & Flowing Waves) -->
+  <path d="M226 180C226 155 240 145 255 145C270 145 278 155 278 175C278 190 275 195 273 205C270 200 268 185 268 180C268 165 240 162 232 175C228 182 227 192 226 198C225 190 226 185 226 180Z" fill="url(#hairGrad)"/>
+  <!-- Bun -->
+  <circle cx="250" cy="140" r="16" fill="url(#hairGrad)"/>
+  <!-- Golden Hairpin Accent -->
+  <path d="M238 135L262 145" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Floating Glowing Laptop -->
+  <g filter="url(#cardShadow)">
+    <!-- Base -->
+    <path d="M215 285L285 285L295 292L205 292Z" fill="#CBD5E1"/>
+    <!-- Screen -->
+    <path d="M218 245H282V284H218Z" rx="4" fill="#0F172A"/>
+    <rect x="221" y="248" width="58" height="33" rx="2" fill="#1E1B4B"/>
+    <!-- Glow from screen -->
+    <path d="M228 256L238 266L228 274" stroke="url(#cyanGrad)" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+    <rect x="244" y="258" width="28" height="3" rx="1.5" fill="#38BDF8"/>
+    <rect x="244" y="265" width="20" height="3" rx="1.5" fill="#818CF8"/>
+    <rect x="244" y="272" width="24" height="3" rx="1.5" fill="#EC4899"/>
+  </g>
+
+  <!-- Sparkling Stars & Magic Nodes -->
+  <g fill="url(#primaryGrad)">
+    <path d="M140 195C140 195 142 201 146 203C142 205 140 211 140 211C140 211 138 205 134 203C138 201 140 195 140 195Z"/>
+    <path d="M375 170C375 170 377 178 382 180C377 182 375 190 375 190C375 190 373 182 368 180C373 178 375 170 375 170Z"/>
+    <path d="M220 95C220 95 221 100 225 102C221 104 220 109 220 109C220 109 219 104 215 102C219 100 220 95 220 95Z"/>
+  </g>
+  <circle cx="180" cy="160" r="3" fill="#EC4899" opacity="0.8"/>
+  <circle cx="310" cy="180" r="3.5" fill="#06B6D4" opacity="0.8"/>
+  <circle cx="300" cy="115" r="2.5" fill="#8B5CF6" opacity="0.8"/>
+  <circle cx="160" cy="240" r="2.5" fill="#F59E0B" opacity="0.8"/>
+</svg>

@@ -1,0 +1,95 @@
+<svg width="500" height="327" viewBox="0 0 500 327" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="n404_bg" x1="50" y1="30" x2="450" y2="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4F46E5" stop-opacity="0.18"/>
+      <stop offset="50%" stop-color="#8B5CF6" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#06B6D4" stop-opacity="0.2"/>
+    </linearGradient>
+    <linearGradient id="n404_grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6366F1"/>
+      <stop offset="50%" stop-color="#8B5CF6"/>
+      <stop offset="100%" stop-color="#EC4899"/>
+    </linearGradient>
+    <linearGradient id="n404_cyan" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06B6D4"/>
+      <stop offset="100%" stop-color="#3B82F6"/>
+    </linearGradient>
+    <linearGradient id="n404_portal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E1B4B"/>
+      <stop offset="100%" stop-color="#312E81"/>
+    </linearGradient>
+    <filter id="n404_glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="12" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+    <filter id="n404_shadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#1E1B4B" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+
+  <!-- Cosmic Background Glow -->
+  <path d="M440 160C440 240 370 300 250 300C130 300 60 240 60 160C60 80 140 25 250 25C360 25 440 80 440 160Z" fill="url(#n404_bg)"/>
+  
+  <!-- Orbiting Ellipses -->
+  <ellipse cx="250" cy="165" rx="190" ry="85" stroke="url(#n404_grad)" stroke-width="1.5" stroke-dasharray="8 6" opacity="0.4" transform="rotate(-8 250 165)"/>
+  <ellipse cx="250" cy="165" rx="140" ry="60" stroke="url(#n404_cyan)" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.3" transform="rotate(12 250 165)"/>
+
+  <!-- First '4' (3D Isometric Layered) -->
+  <g filter="url(#n404_shadow)">
+    <!-- 4 Base Shape -->
+    <path d="M125 70L80 170H145V205H165V170H185V145H165V70H125ZM125 145H105L135 95H145V145H125Z" fill="url(#n404_grad)"/>
+    <path d="M125 70L80 170H105L135 95H145V70H125Z" fill="white" opacity="0.25"/>
+  </g>
+
+  <!-- Central '0' Planet / Blackhole Portal -->
+  <g filter="url(#n404_shadow)">
+    <!-- Outer Rim Glow -->
+    <circle cx="250" cy="140" r="62" fill="url(#n404_portal)"/>
+    <circle cx="250" cy="140" r="58" stroke="url(#n404_cyan)" stroke-width="2.5" stroke-dasharray="10 5"/>
+    <circle cx="250" cy="140" r="46" fill="#0F172A"/>
+    
+    <!-- Planetary Rings -->
+    <ellipse cx="250" cy="140" rx="72" ry="24" stroke="url(#n404_grad)" stroke-width="3" fill="none" transform="rotate(-20 250 140)"/>
+    
+    <!-- Floating Astronaut / Rover in Portal -->
+    <!-- Helmet -->
+    <circle cx="250" cy="136" r="16" fill="white"/>
+    <circle cx="250" cy="136" r="12" fill="url(#n404_grad)"/>
+    <!-- Visor Reflection -->
+    <path d="M243 132C245 129 250 128 254 130" stroke="#38BDF8" stroke-width="2" stroke-linecap="round"/>
+    <!-- Little Backpack -->
+    <rect x="238" y="152" width="24" height="12" rx="4" fill="#CBD5E1"/>
+    <circle cx="250" cy="158" r="3" fill="#10B981"/>
+  </g>
+
+  <!-- Second '4' -->
+  <g filter="url(#n404_shadow)">
+    <path d="M375 70L330 170H395V205H415V170H435V145H415V70H375ZM375 145H355L385 95H395V145H375Z" fill="url(#n404_grad)"/>
+    <path d="M375 70L330 170H355L385 95H395V70H375Z" fill="white" opacity="0.25"/>
+  </g>
+
+  <!-- Disconnected Wire / Broken Signal Graphic (Bottom) -->
+  <g filter="url(#n404_shadow)">
+    <!-- Left Cable -->
+    <path d="M120 255C170 255 190 240 215 240" stroke="#64748B" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="218" cy="240" r="5" fill="#EF4444"/>
+    <!-- Sparkles -->
+    <path d="M232 235L240 230L236 242L244 238" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="235" cy="237" r="3" fill="#FBBF24"/>
+    <!-- Right Cable -->
+    <path d="M285 240C310 240 330 255 380 255" stroke="#64748B" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="282" cy="240" r="5" fill="#06B6D4"/>
+  </g>
+
+  <!-- Floating Constellations & Stars -->
+  <g fill="url(#n404_grad)">
+    <path d="M70 100C70 100 72 105 76 107C72 109 70 114 70 114C70 114 68 109 64 107C68 105 70 100 70 100Z"/>
+    <path d="M430 80C430 80 432 85 436 87C432 89 430 94 430 94C430 94 428 89 424 87C428 85 430 80 430 80Z"/>
+    <path d="M200 45C200 45 201 49 204 50C201 51 200 55 200 55C200 55 199 51 196 50C199 49 200 45 200 45Z"/>
+    <path d="M305 45C305 45 306 49 309 50C306 51 305 55 305 55C305 55 304 51 301 50C304 49 305 45 305 45Z"/>
+  </g>
+  <circle cx="100" cy="220" r="2.5" fill="#EC4899"/>
+  <circle cx="400" cy="225" r="3" fill="#06B6D4"/>
+  <circle cx="180" cy="180" r="2" fill="#F59E0B"/>
+  <circle cx="320" cy="190" r="2" fill="#8B5CF6"/>
+</svg>

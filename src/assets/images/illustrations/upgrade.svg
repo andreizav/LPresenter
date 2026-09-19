@@ -1,0 +1,62 @@
+<svg width="88" height="64" viewBox="0 0 88 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="up_rocket" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8B5CF6"/>
+      <stop offset="50%" stop-color="#6366F1"/>
+      <stop offset="100%" stop-color="#4F46E5"/>
+    </linearGradient>
+    <linearGradient id="up_flame" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDE047"/>
+      <stop offset="50%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#EF4444"/>
+    </linearGradient>
+    <linearGradient id="up_cloud" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E0E7FF" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#C7D2FE" stop-opacity="0.4"/>
+    </linearGradient>
+    <linearGradient id="up_gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDE047"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Soft Launch Cloud Backdrop -->
+  <ellipse cx="44" cy="54" rx="34" ry="8" fill="url(#up_cloud)"/>
+  <circle cx="28" cy="50" r="10" fill="url(#up_cloud)"/>
+  <circle cx="60" cy="50" r="10" fill="url(#up_cloud)"/>
+  <circle cx="44" cy="46" r="14" fill="url(#up_cloud)"/>
+
+  <!-- Rocket Exhaust / Jet Flame -->
+  <path d="M44 38L37 53C41 52 44 56 44 56C44 56 47 52 51 53L44 38Z" fill="url(#up_flame)"/>
+  <path d="M44 39L40 48C42 47 44 50 44 50C44 50 46 47 48 48L44 39Z" fill="#FDE047"/>
+
+  <!-- Rocket Booster Base / Nozzle -->
+  <rect x="41" y="36" width="6" height="3" rx="1.5" fill="#312E81"/>
+
+  <!-- Left Fin -->
+  <path d="M36 29C36 29 27 34 26 40C31 41 37 38 37 38L36 29Z" fill="#EC4899"/>
+  <!-- Right Fin -->
+  <path d="M52 29C52 29 61 34 62 40C57 41 51 38 51 38L52 29Z" fill="#EC4899"/>
+
+  <!-- Rocket Body -->
+  <path d="M44 6C38 15 36 25 36 36H52C52 25 50 15 44 6Z" fill="url(#up_rocket)"/>
+  <path d="M44 6C41 15 39 25 39 36H44V6Z" fill="white" opacity="0.2"/>
+
+  <!-- Nose Cone Accent -->
+  <path d="M44 6C41 12 40 16 40 16H48C48 16 47 12 44 6Z" fill="#EC4899"/>
+
+  <!-- Cabin Window (Porthole) -->
+  <circle cx="44" cy="22" r="5" fill="#1E1B4B"/>
+  <circle cx="44" cy="22" r="4" fill="#06B6D4"/>
+  <circle cx="42.5" cy="20.5" r="1.2" fill="white"/>
+
+  <!-- Sparkling Pro Stars -->
+  <!-- Top Left Star -->
+  <path d="M20 12C20 12 21 15 23 16C21 17 20 20 20 20C20 20 19 17 17 16C19 15 20 12 20 12Z" fill="url(#up_gold)"/>
+  <!-- Top Right Star -->
+  <path d="M70 14C70 14 71 17 73 18C71 19 70 22 70 22C70 22 69 19 67 18C69 17 70 14 70 14Z" fill="url(#up_gold)"/>
+  <!-- Small Stars -->
+  <circle cx="16" cy="30" r="1.5" fill="#818CF8"/>
+  <circle cx="74" cy="32" r="1.5" fill="#F43F5E"/>
+  <circle cx="60" cy="8" r="1.2" fill="#06B6D4"/>
+</svg>

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+    <defs>
+      <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#1e1b4b"/>
+        <stop offset="50%" stop-color="#2e1065"/>
+        <stop offset="100%" stop-color="#0f172a"/>
+      </linearGradient>
+      <linearGradient id="stem" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#a5b4fc"/>
+        <stop offset="35%" stop-color="#6366f1"/>
+        <stop offset="100%" stop-color="#4f46e5"/>
+      </linearGradient>
+      <linearGradient id="foot" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#7c3aed"/>
+        <stop offset="40%" stop-color="#a855f7"/>
+        <stop offset="75%" stop-color="#ec4899"/>
+        <stop offset="100%" stop-color="#f43f5e"/>
+      </linearGradient>
+      <linearGradient id="border" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#818cf8" stop-opacity="0.9"/>
+        <stop offset="50%" stop-color="#c084fc" stop-opacity="0.4"/>
+        <stop offset="100%" stop-color="#ec4899" stop-opacity="0.8"/>
+      </linearGradient>
+      <linearGradient id="shine" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.5"/>
+        <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    
+    <!-- Squircle container -->
+    <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#bg)"/>
+    <rect x="2.5" y="2.5" width="59" height="59" rx="15.5" stroke="url(#border)" stroke-width="1.2" fill="none"/>
+    
+    <!-- Ambient glow behind L -->
+    <circle cx="28" cy="34" r="16" fill="#6366f1" opacity="0.4"/>
+    <circle cx="42" cy="40" r="14" fill="#ec4899" opacity="0.35"/>
+    
+    <!-- L Monogram Foot -->
+    <path d="M22 34 C22 32.5 23.5 31 25.5 31 H42 C45.5 31 48 34.5 47.2 38 L46.5 41.5 C45.8 45 42.8 47.5 39.2 47.5 H25.5 C23.5 47.5 22 46 22 44.5 Z" fill="url(#foot)"/>
+    
+    <!-- L Monogram Stem -->
+    <path d="M17 17 C17 14.5 19 12.5 21.5 12.5 H24.5 C27 12.5 29 14.5 29 17 V41 C29 43.5 27 45.5 24.5 45.5 H21.5 C19 45.5 17 43.5 17 41 Z" fill="url(#stem)"/>
+    
+    <!-- Inner highlight shine on stem -->
+    <path d="M18 17 C18 15 19.5 13.5 21.5 13.5 H23.5 C24.5 13.5 25.5 14.5 25.5 15.5 V40 C25.5 41.5 24.5 42.5 23.5 43.5 C20.5 43.5 18 41.5 18 39 Z" fill="url(#shine)"/>
+    
+    <!-- Sparkle accent on top right -->
+    <g transform="translate(44, 20)">
+      <circle cx="0" cy="0" r="3" fill="#38bdf8" opacity="0.9"/>
+      <circle cx="0" cy="0" r="1.5" fill="#ffffff"/>
+      <path d="M0 -5 L0.8 -1.2 L4.5 0 L0.8 1.2 L0 5 L-0.8 1.2 L-4.5 0 L-0.8 -1.2 Z" fill="#ffffff" opacity="0.8"/>
+    </g>
+  </svg>

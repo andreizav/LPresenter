@@ -1,0 +1,81 @@
+<div class="p-1">
+  <div class="flex items-center justify-between pb-3 border-b border-divider mb-4">
+    <h2 mat-dialog-title class="!m-0 text-lg font-semibold flex items-center gap-2 text-primary">
+      <mat-icon>add_box</mat-icon>
+      Add GitHub Project
+    </h2>
+    <button mat-icon-button mat-dialog-close class="text-gray-400 hover:text-gray-600">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  @if (isSubmitting()) {
+    <mat-progress-bar mode="indeterminate" class="mb-4"></mat-progress-bar>
+  }
+
+  @if (errorText()) {
+    <div class="mb-4 p-3 rounded-lg bg-red-50 text-red-700 text-sm border border-red-200 flex items-center gap-2">
+      <mat-icon class="text-base">error_outline</mat-icon>
+      <span>{{ errorText() }}</span>
+    </div>
+  }
+
+  <form [formGroup]="projectForm" (ngSubmit)="onSubmit()">
+    <mat-dialog-content class="!p-0 flex flex-col gap-4">
+      <mat-form-field appearance="outline" class="w-full">
+        <mat-label>GitHub Repository URL</mat-label>
+        <input 
+          matInput 
+          formControlName="githubUrl" 
+          placeholder="https://github.com/owner/repository"
+          autocomplete="off"
+        />
+        <mat-icon matSuffix class="text-gray-400">link</mat-icon>
+        @if (projectForm.controls.githubUrl.hasError('required')) {
+          <mat-error>GitHub URL is required</mat-error>
+        }
+        @if (projectForm.controls.githubUrl.hasError('pattern')) {
+          <mat-error>Enter a valid repository URL (e.g. https://github.com/owner/repo)</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="w-full">
+        <mat-label>Project Name (Optional)</mat-label>
+        <input 
+          matInput 
+          formControlName="name" 
+          placeholder="Auto-parsed from URL if left empty"
+          autocomplete="off"
+        />
+        <mat-icon matSuffix class="text-gray-400">label_outline</mat-icon>
+        <mat-hint>If empty, the name will be parsed from the repository name.</mat-hint>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="w-full">
+        <mat-label>Database Name (Optional)</mat-label>
+        <input 
+          matInput 
+          formControlName="dbName" 
+          placeholder="e.g. israel_lpg"
+          autocomplete="off"
+        />
+        <mat-icon matSuffix class="text-gray-400">storage</mat-icon>
+        <mat-hint>Auto-detected from repo config / PostgreSQL if left empty.</mat-hint>
+      </mat-form-field>
+    </mat-dialog-content>
+
+    <mat-dialog-actions align="end" class="!px-0 !pt-5 !pb-1 mt-4 border-t border-divider gap-2">
+      <button mat-button mat-dialog-close type="button" [disabled]="isSubmitting()">Cancel</button>
+      <button 
+        mat-flat-button 
+        color="primary" 
+        type="submit" 
+        [disabled]="projectForm.invalid || isSubmitting()"
+        class="flex items-center gap-1 shadow-sm"
+      >
+        <mat-icon>save</mat-icon>
+        <span>{{ isSubmitting() ? 'Adding...' : 'Add Project' }}</span>
+      </button>
+    </mat-dialog-actions>
+  </form>
+</div>

@@ -417,16 +417,38 @@ def get_free_port(start_port: int = 4100) -> int:
     return start_port
 
 
-async def is_container_running(project_id: str) -> bool:
+def get_container_name(project_name: Optional[str], project_id: str) -> str:
+    """
+    Generate a clean, user-friendly Docker container name based on project_name.
+    Matches Docker naming format: [a-zA-Z0-9][a-zA-Z0-9_.-]*
+    Example: 'Israel-LPG-Finder' -> 'israel-lpg-finder'
+    """
+    if project_name:
+        clean = re.sub(r"[^a-zA-Z0-9_.-]", "-", project_name.lower().strip())
+        clean = re.sub(r"-+", "-", clean).strip("-.")
+        if clean:
+            return clean
+    return f"project-{project_id[:8]}"
+
+
+async def is_container_running(project_id: str, project_name: Optional[str] = None) -> bool:
     """Check if the Docker container for a given project is currently running."""
-    container_name = f"servel-proj-{project_id[:8]}"
-    proc = await asyncio.create_subprocess_exec(
-        "docker", "inspect", "-f", "{{.State.Running}}", container_name,
-        stdout=asyncio.subprocess.PIPE,
-        stderr=asyncio.subprocess.PIPE
-    )
-    stdout, _ = await proc.communicate()
-    return proc.returncode == 0 and stdout.decode().strip().lower() == "true"
+    candidate_names = []
+    if project_name:
+        candidate_names.append(get_container_name(project_name, project_id))
+    candidate_names.append(f"servel-proj-{project_id[:8]}")
+    candidate_names.append(f"project-{project_id[:8]}")
+
+    for container_name in candidate_names:
+        proc = await asyncio.create_subprocess_exec(
+            "docker", "inspect", "-f", "{{.State.Running}}", container_name,
+            stdout=asyncio.subprocess.PIPE,
+            stderr=asyncio.subprocess.PIPE
+        )
+        stdout, _ = await proc.communicate()
+        if proc.returncode == 0 and stdout.decode().strip().lower() == "true":
+            return True
+    return False
 
 
 def extract_exposed_port(dockerfile_path: Path) -> int:
@@ -927,17 +949,18 @@ async def launch_project_container(project_id: str, github_url: str, project_nam
     Returns (assigned_port, preview_url, resolved_db_name).
     """
     repo_dir = await clone_project_repo(github_url, project_id, project_name)
-    container_name = f"servel-proj-{project_id[:8]}"
+    container_name = get_container_name(project_name, project_id)
     port = get_free_port()
     spa_conf_path = NGINX_CONF_DIR / "spa.conf"
 
-    # Ensure previous container with this name is removed
-    cleanup_proc = await asyncio.create_subprocess_exec(
-        "docker", "rm", "-f", container_name,
-        stdout=asyncio.subprocess.PIPE,
-        stderr=asyncio.subprocess.PIPE
-    )
-    await cleanup_proc.communicate()
+    # Ensure previous containers (both new name and legacy servel-proj-* names) are removed
+    for old_name in set([container_name, f"servel-proj-{project_id[:8]}", f"project-{project_id[:8]}"]):
+        cleanup_proc = await asyncio.create_subprocess_exec(
+            "docker", "rm", "-f", old_name,
+            stdout=asyncio.subprocess.PIPE,
+            stderr=asyncio.subprocess.PIPE
+        )
+        await cleanup_proc.communicate()
 
     has_dockerfile = (repo_dir / "Dockerfile").exists()
     db_type = detect_project_database_type(repo_dir)
@@ -971,7 +994,7 @@ async def launch_project_container(project_id: str, github_url: str, project_nam
 
     # Priority 1: Full-stack Dockerfile container
     if has_dockerfile:
-        logger.info(f"Building Dockerfile for {project_name}...")
+        logger.info(f"Building Dockerfile for {project_name} (container: {container_name})...")
         exposed_port = extract_exposed_port(repo_dir / "Dockerfile")
         build_proc = await asyncio.create_subprocess_exec(
             "docker", "build", "-t", container_name, ".",
@@ -982,7 +1005,7 @@ async def launch_project_container(project_id: str, github_url: str, project_nam
         stdout, stderr = await build_proc.communicate()
 
         if build_proc.returncode == 0:
-            logger.info(f"Running built container for {project_name} on host port {port} -> {exposed_port} with DB env...")
+            logger.info(f"Running built container '{container_name}' on host port {port} -> {exposed_port} with DB env...")
             run_proc = await asyncio.create_subprocess_exec(
                 "docker", "run", "-d", "--name", container_name,
                 *db_run_args,
@@ -1029,7 +1052,7 @@ async def launch_project_container(project_id: str, github_url: str, project_nam
 
         if dist_dir:
             # Serve compiled frontend application via Nginx with SPA routing
-            logger.info(f"Serving compiled application for {project_name} from {dist_dir} on port {port}...")
+            logger.info(f"Serving compiled application for {project_name} (container: {container_name}) from {dist_dir} on port {port}...")
             run_proc = await asyncio.create_subprocess_exec(
                 "docker", "run", "-d", "--name", container_name,
                 *db_run_args,
@@ -1043,7 +1066,7 @@ async def launch_project_container(project_id: str, github_url: str, project_nam
             await run_proc.communicate()
         elif is_pure_static:
             # Serve pure static web application
-            logger.info(f"Serving static web app via nginx for {project_name} on port {port}...")
+            logger.info(f"Serving static web app via nginx for {project_name} (container: {container_name}) on port {port}...")
             run_proc = await asyncio.create_subprocess_exec(
                 "docker", "run", "-d", "--name", container_name,
                 "-p", f"{port}:80",
@@ -1062,7 +1085,7 @@ async def launch_project_container(project_id: str, github_url: str, project_nam
                 generate_repo_html(project_name, github_url, repo_dir, port),
                 encoding="utf-8"
             )
-            logger.info(f"Running Servel Workspace preview container for {project_name} on port {port}...")
+            logger.info(f"Running Servel Workspace preview container for {project_name} (container: {container_name}) on port {port}...")
             run_proc = await asyncio.create_subprocess_exec(
                 "docker", "run", "-d", "--name", container_name,
                 "-p", f"{port}:80",
@@ -1080,20 +1103,25 @@ async def launch_project_container(project_id: str, github_url: str, project_nam
     return port, preview_url, resolved_db_name
 
 
-async def stop_project_container(project_id: str) -> None:
+async def stop_project_container(project_id: str, project_name: Optional[str] = None) -> None:
     """Stops and removes the project Docker container."""
-    container_name = f"servel-proj-{project_id[:8]}"
-    proc = await asyncio.create_subprocess_exec(
-        "docker", "rm", "-f", container_name,
-        stdout=asyncio.subprocess.PIPE,
-        stderr=asyncio.subprocess.PIPE
-    )
-    await proc.communicate()
+    names_to_stop = []
+    if project_name:
+        names_to_stop.append(get_container_name(project_name, project_id))
+    names_to_stop.extend([f"servel-proj-{project_id[:8]}", f"project-{project_id[:8]}"])
+
+    for container_name in set(names_to_stop):
+        proc = await asyncio.create_subprocess_exec(
+            "docker", "rm", "-f", container_name,
+            stdout=asyncio.subprocess.PIPE,
+            stderr=asyncio.subprocess.PIPE
+        )
+        await proc.communicate()
 
 
 async def delete_project_resources(project_id: str, project_name: Optional[str] = None) -> None:
     """Stops container and removes cloned repo files from Development/projects/."""
-    await stop_project_container(project_id)
+    await stop_project_container(project_id, project_name)
     repo_dir = get_project_dir(project_id, project_name)
     if repo_dir.exists():
         shutil.rmtree(repo_dir, ignore_errors=True)

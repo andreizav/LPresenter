@@ -101,7 +101,7 @@ graph TD
     end
 
     subgraph Containers["Запущенные контейнеры проектов"]
-        DockerEngine -->|"Full-Stack / Dockerfile"| AppContainer["servel-proj-<id> :4100"]
+        DockerEngine -->|"Full-Stack / Dockerfile"| AppContainer["<project-name> :4100"]
         DockerEngine -->|"SPA + Nginx no-cache"| NginxContainer["nginx:alpine :4101"]
         AppContainer -->|"DATABASE_URL host.docker.internal:5432"| TargetDB
     end

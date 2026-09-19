@@ -81,7 +81,7 @@ async def list_projects(db: AsyncSession = Depends(get_db)):
     # Reconcile container running state with DB records
     needs_commit = False
     for p in projects:
-        running = await is_container_running(str(p.id))
+        running = await is_container_running(str(p.id), p.name)
         if p.status == "running" and not running:
             p.status = "stopped"
             p.port = None
@@ -124,7 +124,7 @@ async def get_project(project_id: UUID, db: AsyncSession = Depends(get_db)):
 
     # Reconcile status & db_name
     needs_commit = False
-    running = await is_container_running(str(project.id))
+    running = await is_container_running(str(project.id), project.name)
     if project.status == "running" and not running:
         project.status = "stopped"
         project.port = None
@@ -158,7 +158,7 @@ async def start_project(project_id: UUID, db: AsyncSession = Depends(get_db)):
     if not project:
         raise HTTPException(status_code=404, detail="Project not found")
 
-    running = await is_container_running(str(project.id))
+    running = await is_container_running(str(project.id), project.name)
     if project.status == "running" and running:
         return project
 
@@ -191,7 +191,7 @@ async def stop_project(project_id: UUID, db: AsyncSession = Depends(get_db)):
         raise HTTPException(status_code=404, detail="Project not found")
 
     try:
-        await stop_project_container(str(project.id))
+        await stop_project_container(str(project.id), project.name)
         stmt_update = (
             update(Project)
             .where(Project.id == project_id)

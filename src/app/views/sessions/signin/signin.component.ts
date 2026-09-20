@@ -1,15 +1,10 @@
-import { Component, OnInit, OnDestroy, ViewChild } from '@angular/core';
-import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
-import { Router, ActivatedRoute } from '@angular/router';
-import { MatButton } from '@angular/material/button';
-import { MatProgressBar } from '@angular/material/progress-bar';
-import { Subject } from 'rxjs';
+import { Component, OnInit, inject, signal } from '@angular/core';
+import { FormBuilder, FormControl, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
+import { Router, ActivatedRoute, RouterModule } from '@angular/router';
 import { JwtAuthService } from '../../../shared/services/auth/jwt-auth.service';
 import { LtemplateAnimations } from 'app/shared/animations/ltemplate-animations';
 
 import { CommonModule } from '@angular/common';
-import { ReactiveFormsModule } from '@angular/forms';
-import { RouterModule } from '@angular/router';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
@@ -39,54 +34,48 @@ import { DividerComponent } from 'app/shared/components/divider/divider.componen
     DividerComponent
   ]
 })
-export class SigninComponent implements OnInit, OnDestroy {
-  @ViewChild(MatProgressBar) progressBar: MatProgressBar;
-  @ViewChild(MatButton) submitButton: MatButton;
+export class SigninComponent implements OnInit {
+  private fb = inject(FormBuilder);
+  private router = inject(Router);
+  private route = inject(ActivatedRoute);
+  public jwtAuth = inject(JwtAuthService);
 
-  isLoading = false;
-  signupForm: UntypedFormGroup;
-  hidePassword = true;
-  errorMsg = '';
-  private _unsubscribeAll: Subject<any>;
+  // Signals for state management
+  isLoading = signal<boolean>(false);
+  hidePassword = signal<boolean>(true);
+  errorMsg = signal<string>('');
 
-  constructor(
-    private fb: UntypedFormBuilder,
-    private router: Router,
-    private route: ActivatedRoute,
-    public jwtAuth: JwtAuthService
-  ) {
-    this._unsubscribeAll = new Subject();
-  }
+  // Strictly typed form
+  signinForm: FormGroup<{
+    email: FormControl<string | null>;
+    password: FormControl<string | null>;
+    remember: FormControl<boolean | null>;
+  }>;
 
   ngOnInit(): void {
-    this.signupForm = this.fb.group({
-      email: ['admin@lpresenter.io', [Validators.required, Validators.email]],
-      password: ['admin123', Validators.required],
-      remember: [true]
+    this.signinForm = this.fb.group({
+      email: this.fb.control<string | null>('admin@lpresenter.io', [Validators.required, Validators.email]),
+      password: this.fb.control<string | null>('admin123', [Validators.required]),
+      remember: this.fb.control<boolean | null>(true)
     });
 
     // Clear error message when user types
-    this.signupForm.valueChanges.subscribe(() => {
-      if (this.errorMsg) {
-        this.errorMsg = '';
+    this.signinForm.valueChanges.subscribe(() => {
+      if (this.errorMsg()) {
+        this.errorMsg.set('');
       }
     });
   }
 
-  ngOnDestroy(): void {
-    this._unsubscribeAll.next(1);
-    this._unsubscribeAll.complete();
-  }
-
   fillCredentials(type: 'admin' | 'demo'): void {
-    this.errorMsg = '';
+    this.errorMsg.set('');
     if (type === 'admin') {
-      this.signupForm.patchValue({
+      this.signinForm.patchValue({
         email: 'admin@lpresenter.io',
         password: 'admin123'
       });
     } else {
-      this.signupForm.patchValue({
+      this.signinForm.patchValue({
         email: 'demo@lpresenter.io',
         password: 'demo123'
       });
@@ -94,34 +83,36 @@ export class SigninComponent implements OnInit, OnDestroy {
   }
 
   onSubmit(): void {
-    if (this.signupForm.invalid || this.isLoading) {
+    if (this.signinForm.invalid || this.isLoading()) {
       return;
     }
 
-    const { email, password } = this.signupForm.value;
-    this.isLoading = true;
-    this.errorMsg = '';
+    const { email, password } = this.signinForm.value;
+    if (!email || !password) return;
+
+    this.isLoading.set(true);
+    this.errorMsg.set('');
 
     this.jwtAuth.signin(email.trim(), password).subscribe({
       next: () => {
-        this.isLoading = false;
-        const targetUrl = this.jwtAuth.return && this.jwtAuth.return !== '/' ? this.jwtAuth.return : '/projects';
+        this.isLoading.set(false);
+        const targetUrl = this.jwtAuth.returnUrl && this.jwtAuth.returnUrl !== '/' ? this.jwtAuth.returnUrl : '/projects';
         this.router.navigateByUrl(targetUrl);
       },
-      error: (err) => {
-        this.isLoading = false;
-        this.errorMsg = err.message || 'Invalid email or password';
+      error: (err: Error) => {
+        this.isLoading.set(false);
+        this.errorMsg.set(err.message || 'Invalid email or password');
       }
     });
   }
 
   signInWithGoogle(): void {
-    if (this.isLoading) {
+    if (this.isLoading()) {
       return;
     }
 
-    this.isLoading = true;
-    this.errorMsg = '';
+    this.isLoading.set(true);
+    this.errorMsg.set('');
 
     // Connect via backend Google OAuth endpoint
     const googlePayload = {
@@ -132,13 +123,13 @@ export class SigninComponent implements OnInit, OnDestroy {
 
     this.jwtAuth.signinWithGoogle(googlePayload).subscribe({
       next: () => {
-        this.isLoading = false;
-        const targetUrl = this.jwtAuth.return && this.jwtAuth.return !== '/' ? this.jwtAuth.return : '/projects';
+        this.isLoading.set(false);
+        const targetUrl = this.jwtAuth.returnUrl && this.jwtAuth.returnUrl !== '/' ? this.jwtAuth.returnUrl : '/projects';
         this.router.navigateByUrl(targetUrl);
       },
-      error: (err) => {
-        this.isLoading = false;
-        this.errorMsg = err.message || 'Google sign-in failed. Please try standard sign-in.';
+      error: (err: Error) => {
+        this.isLoading.set(false);
+        this.errorMsg.set(err.message || 'Google sign-in failed. Please try standard sign-in.');
       }
     });
   }

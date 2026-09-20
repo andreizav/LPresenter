@@ -16,8 +16,7 @@ import { SidebarSideComponent } from './sidebar-side/sidebar-side.component';
 import { HeaderTopComponent } from './header-top/header-top.component';
 import { SidebarTopComponent } from './sidebar-top/sidebar-top.component';
 
-// ONLY FOR DEMO
-import { CustomizerComponent } from './customizer/customizer.component';
+
 
 // ALWAYS REQUIRED 
 import { AdminLayoutComponent } from './layouts/admin-layout/admin-layout.component';
@@ -31,8 +30,7 @@ import { AppLoaderComponent } from '../services/app-loader/app-loader.component'
 import { ButtonLoadingComponent } from './button-loading/button-loading.component';
 import { LtemplateSidebarComponent, LtemplateSidebarTogglerDirective } from './ltemplate-sidebar/ltemplate-sidebar.component';
 import { BottomSheetShareComponent } from './bottom-sheet-share/bottom-sheet-share.component';
-import { LtemplateExampleViewerComponent } from './example-viewer/example-viewer.component';
-import { LtemplateExampleViewerTemplateComponent } from './example-viewer-template/example-viewer-template.component';
+
 import { LtemplateNotifications2Component } from './ltemplate-notifications2/ltemplate-notifications2.component';
 import { DividerComponent } from './divider/divider.component';
 import { allMaterialModules, commonMaterialModules } from '../material-imports';
@@ -48,7 +46,6 @@ const standaloneComponents = [
   AuthLayoutComponent,
   BreadcrumbComponent,
   LtemplateNotifications2Component,
-  CustomizerComponent,
   FooterComponent,
   AppLoaderComponent,
   AppComfirmComponent,
@@ -56,9 +53,7 @@ const standaloneComponents = [
   ButtonLoadingComponent,
   LtemplateSidebarComponent,
   LtemplateSidebarTogglerDirective,
-  BottomSheetShareComponent,
-  LtemplateExampleViewerComponent,
-  LtemplateExampleViewerTemplateComponent
+  BottomSheetShareComponent
 ];
 
 @NgModule({

@@ -1,96 +1,213 @@
-<mat-progress-bar mode="determinate" class="absolute top-0 left-0 right-0 invisible" [ngClass]="{'!visible': isLoading}"></mat-progress-bar>
+@if (isLoading()) {
+  <mat-progress-bar mode="indeterminate" class="absolute top-0 left-0 right-0 z-50"></mat-progress-bar>
+}
 
-<div class="flex min-h-screen bg-card relative overflow-hidden screen-bottom-left-gradient screen-bottom-right-gradient">
-  <!-- Container with gradient effects applied via SCSS -->
-  <div class="container flex min-h-screen mx-auto relative z-10" [@animate]="{value:'*',params:{y:'40px',opacity:'0',delay:'100ms', duration: '400ms'}}">
+<div class="login-page flex min-h-screen w-full relative">
+  <!-- Split Container -->
+  <div class="flex flex-col lg:flex-row w-full min-h-screen">
 
-    <!-- Left Column -->
-    <div class="flex-1 flex flex-col items-center justify-center p-8">
-      <div class="flex items-center gap-2 mb-12">
-        <img src="assets/images/ltemplate.svg" alt="LPresenter" class="h-10">
-        <span class="text-2xl bg-gradient-to-r from-violet-600 via-indigo-500 to-pink-400 inline-block text-transparent bg-clip-text font-bold">LPresenter</span>
-      </div>
+    <!-- Left Column: Form & Authentication -->
+    <div class="w-full lg:w-1/2 flex flex-col justify-center items-center p-6 sm:p-12 relative z-10">
       <div class="w-full max-w-md">
-        <form [formGroup]="signupForm" (ngSubmit)="onSubmit()" class="">
+
+        <!-- Logo & Header -->
+        <div class="flex items-center gap-3 mb-6">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-indigo-600 via-indigo-500 to-purple-600 flex items-center justify-center text-white shadow-lg shadow-indigo-500/25">
+            <img src="assets/images/ltemplate.svg" alt="LPresenter Logo" class="h-7 w-7">
+          </div>
           <div>
-            <mat-form-field class="w-full">
-              <mat-label>First Name*</mat-label>
-              <input matInput type="text" formControlName="firstName" placeholder="John">
-              <mat-error *ngIf="signupForm.get('firstName')?.hasError('required')">First name is required</mat-error>
-            </mat-form-field>
+            <span class="text-2xl font-black tracking-tight bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500 bg-clip-text text-transparent">
+              LPresenter
+            </span>
+            <p class="text-xs font-medium text-slate-500 dark:text-slate-400 m-0">
+              Cloud Project Orchestrator
+            </p>
+          </div>
+        </div>
+
+        <div class="mb-6">
+          <h1 class="text-2xl font-bold tracking-tight text-slate-900 dark:text-white m-0">Create an Account</h1>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-1 mb-0">
+            Get started with instant containerized deployment and database provisioning.
+          </p>
+        </div>
+
+        <!-- Error Alert -->
+        @if (errorMsg()) {
+          <div class="mb-5 p-3.5 rounded-xl bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 text-sm border border-rose-200 dark:border-rose-800/60 flex items-start gap-2.5">
+            <mat-icon class="text-rose-500 text-lg mt-0.5 shrink-0">error_outline</mat-icon>
+            <div class="leading-snug font-medium">{{ errorMsg() }}</div>
+          </div>
+        }
+
+        <!-- Signup Form -->
+        <form [formGroup]="signupForm" (ngSubmit)="onSubmit()" class="flex flex-col gap-4">
+          <!-- Email Field -->
+          <div class="flex flex-col gap-1.5">
+            <label for="signupEmail" class="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 flex items-center gap-1">
+              <span>Email Address</span>
+              <span class="text-rose-500">*</span>
+            </label>
+            <div class="relative flex items-center">
+              <mat-icon class="absolute left-3.5 text-slate-400 dark:text-slate-500 pointer-events-none text-lg">mail_outline</mat-icon>
+              <input
+                id="signupEmail"
+                type="email"
+                formControlName="email"
+                placeholder="developer@example.com"
+                autocomplete="email"
+                class="w-full pl-11 pr-4 py-2.5 rounded-xl text-sm bg-white dark:bg-slate-800/90 text-slate-900 dark:text-slate-100 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500 transition-all placeholder:text-slate-400 shadow-2xs"
+                [class.border-rose-500]="signupForm.controls.email.touched && signupForm.controls.email.invalid"
+              />
+            </div>
+            @if (signupForm.controls.email.touched && signupForm.controls.email.hasError('required')) {
+              <div class="text-xs text-rose-500 font-medium flex items-center gap-1">
+                <mat-icon class="!text-[14px] !w-3.5 !h-3.5">error</mat-icon> Email is required
+              </div>
+            }
+            @if (signupForm.controls.email.touched && signupForm.controls.email.hasError('email')) {
+              <div class="text-xs text-rose-500 font-medium flex items-center gap-1">
+                <mat-icon class="!text-[14px] !w-3.5 !h-3.5">error</mat-icon> Please enter a valid email address
+              </div>
+            }
           </div>
 
-          <div>
-            <mat-form-field class="w-full">
-              <mat-label>Last Name*</mat-label>
-              <input matInput type="text" formControlName="lastName" placeholder="Doe">
-              <mat-error *ngIf="signupForm.get('lastName')?.hasError('required')">Last name is required</mat-error>
-            </mat-form-field>
-          </div>
-
-          <div>
-            <mat-form-field class="w-full">
-              <mat-label>Email*</mat-label>
-              <input matInput type="email" formControlName="email" placeholder="john.doe@example.com">
-              <mat-error *ngIf="signupForm.get('email')?.hasError('required')">Email is required</mat-error>
-              <mat-error *ngIf="signupForm.get('email')?.hasError('email')">Please enter a valid email</mat-error>
-            </mat-form-field>
-          </div>
-
-          <div>
-            <mat-form-field class="w-full">
-              <mat-label>Password*</mat-label>
-              <input matInput [type]="hidePassword ? 'password' : 'text'" formControlName="password"
-                placeholder="••••••••••">
-              <button mat-icon-button matSuffix (click)="hidePassword = !hidePassword" type="button">
-                <mat-icon>{{hidePassword ? 'visibility_off' : 'visibility'}}</mat-icon>
+          <!-- Password Field -->
+          <div class="flex flex-col gap-1.5">
+            <label for="signupPassword" class="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 flex items-center gap-1">
+              <span>Password</span>
+              <span class="text-rose-500">*</span>
+            </label>
+            <div class="relative flex items-center">
+              <mat-icon class="absolute left-3.5 text-slate-400 dark:text-slate-500 pointer-events-none text-lg">lock_outline</mat-icon>
+              <input
+                id="signupPassword"
+                [type]="hidePassword() ? 'password' : 'text'"
+                formControlName="password"
+                placeholder="••••••••••"
+                autocomplete="new-password"
+                class="w-full pl-11 pr-11 py-2.5 rounded-xl text-sm bg-white dark:bg-slate-800/90 text-slate-900 dark:text-slate-100 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500 transition-all placeholder:text-slate-400 shadow-2xs"
+                [class.border-rose-500]="signupForm.controls.password.touched && signupForm.controls.password.invalid"
+              />
+              <button
+                type="button"
+                (click)="hidePassword.set(!hidePassword())"
+                class="absolute right-3 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1 rounded-md transition-colors"
+                [matTooltip]="hidePassword() ? 'Show password' : 'Hide password'"
+              >
+                <mat-icon class="text-lg">{{ hidePassword() ? 'visibility_off' : 'visibility' }}</mat-icon>
               </button>
-              <mat-error *ngIf="signupForm.get('password')?.hasError('required')">Password is required</mat-error>
-            </mat-form-field>
+            </div>
+            @if (signupForm.controls.password.touched && signupForm.controls.password.hasError('required')) {
+              <div class="text-xs text-rose-500 font-medium flex items-center gap-1">
+                <mat-icon class="!text-[14px] !w-3.5 !h-3.5">error</mat-icon> Password is required
+              </div>
+            }
+            @if (signupForm.controls.password.touched && signupForm.controls.password.hasError('minlength')) {
+              <div class="text-xs text-rose-500 font-medium flex items-center gap-1">
+                <mat-icon class="!text-[14px] !w-3.5 !h-3.5">error</mat-icon> Must be at least 8 characters
+              </div>
+            }
           </div>
 
-          <mat-checkbox formControlName="agreed" color="primary">I agree to the Terms of Service and Privacy Policy</mat-checkbox>
+          <!-- Terms Checkbox -->
+          <div class="flex items-center mt-1">
+            <mat-checkbox formControlName="agreed" color="primary" class="text-xs font-medium text-slate-600 dark:text-slate-300">
+              I agree to the Terms of Service & Privacy Policy
+            </mat-checkbox>
+          </div>
+          @if (signupForm.controls.agreed.touched && signupForm.controls.agreed.hasError('required')) {
+            <div class="text-xs text-rose-500 font-medium flex items-center gap-1 -mt-2">
+              <mat-icon class="!text-[14px] !w-3.5 !h-3.5">error</mat-icon> You must agree to the terms
+            </div>
+          }
 
-          <button mat-flat-button color="primary" type="submit" class="w-full py-2 my-4">
-            Sign Up
+          <!-- Submit Button -->
+          <button
+            type="submit"
+            [disabled]="signupForm.invalid || isLoading()"
+            class="w-full mt-2 py-2.5 px-4 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-indigo-600 via-indigo-500 to-purple-600 hover:from-indigo-700 hover:to-purple-700 active:scale-[0.99] shadow-md shadow-indigo-500/25 hover:shadow-lg hover:shadow-indigo-500/35 transition-all flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed disabled:shadow-none"
+          >
+            @if (!isLoading()) {
+              <mat-icon class="text-lg">person_add</mat-icon>
+            } @else {
+              <span class="inline-block w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></span>
+            }
+            <span>{{ isLoading() ? 'Creating Account...' : 'Sign Up' }}</span>
           </button>
 
-          <div class="text-center">
-            <span class="text-secondary">Already have an account? </span>
-            <a routerLink="/sessions/signin" class="text-blue-500 hover:text-blue-600">Sign in</a>
+          <div class="text-center text-xs text-slate-500 dark:text-slate-400 mt-1">
+            <span>Already have an account? </span>
+            <a routerLink="/sessions/signin" class="font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">
+              Sign in
+            </a>
           </div>
 
-          <Ltemplate-divider text="OR" class="my-10"></Ltemplate-divider>
+          <!-- Divider -->
+          <Ltemplate-divider text="OR" class="my-4"></Ltemplate-divider>
 
-          <div class="flex flex-col gap-4">
-            <button mat-stroked-button type="button" class="w-full !bg-card py-2 flex justify-center items-center gap-2">
-              <mat-icon svgIcon="eg_google" aria-hidden="false"></mat-icon>
-              <span>Sign up with Google</span>
-            </button>
-
-            <button mat-stroked-button type="button" class="w-full !bg-card py-2 flex justify-center items-center gap-2">
-              <mat-icon svgIcon="eg_meta" aria-hidden="false"></mat-icon>
-              <span>Sign up with Meta</span>
-            </button>
-
-            <button mat-stroked-button type="button" class="w-full !bg-card py-2 flex justify-center items-center gap-2">
-              <mat-icon svgIcon="eg_apple" aria-hidden="false"></mat-icon>
-              <span>Sign up with Apple</span>
-            </button>
-          </div>
+          <!-- Google Sign-Up Button Only -->
+          <button
+            type="button"
+            (click)="signInWithGoogle()"
+            [disabled]="isLoading()"
+            class="w-full py-2.5 px-4 rounded-xl text-sm font-medium bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-750 active:scale-[0.99] transition-all flex items-center justify-center gap-3 shadow-2xs hover:shadow-xs disabled:opacity-50"
+          >
+            <!-- Google Official 4-Color SVG -->
+            <svg class="w-5 h-5" viewBox="0 0 24 24">
+              <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+              <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+              <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+              <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+            </svg>
+            <span>Continue with Google</span>
+          </button>
         </form>
+
       </div>
     </div>
 
-    <!-- Right Column -->
-    <div class="hidden lg:flex w-1/2 p-8">
-      <div class="flex flex-col justify-center items-center max-w-lg mx-auto">
-        <img src="assets/images/illustrations/meditating_girl.svg" alt="LPresenter illustration" class="mb-8">
-        <h1 class="font-medium text-2xl leading-tight text-center mb-8">
-          Code less, build more with
-          <span class="bg-gradient-to-r from-violet-600 via-indigo-500 to-pink-400 inline-block text-transparent bg-clip-text font-bold">LPresenter!</span>
-        </h1>
+    <!-- Right Column: LPresenter Hero Showcase -->
+    <div class="hidden lg:flex w-1/2 hero-panel flex-col justify-center items-center p-12 relative overflow-hidden">
+      <!-- Ambient Glow Elements -->
+      <div class="hero-glow top-1/4 left-1/4"></div>
+      <div class="hero-glow bottom-1/4 right-1/4"></div>
+
+      <div class="max-w-xl mx-auto flex flex-col items-center text-center relative z-10">
+        <!-- Hero Image -->
+        <div class="hero-image-wrap mb-8 w-full max-w-lg">
+          <img
+            src="assets/images/illustrations/lpresenter_hero.jpg"
+            alt="LPresenter Cloud Orchestration"
+            class="w-full h-auto object-cover rounded-2xl block"
+          />
+        </div>
+
+        <!-- Title & Subtitle -->
+        <h2 class="text-2xl xl:text-3xl font-bold tracking-tight text-white mb-3">
+          Deploy & Preview Any GitHub Repository
+        </h2>
+        <p class="text-slate-300 text-sm xl:text-base max-w-md leading-relaxed mb-6">
+          LPresenter automates containerization, provisions dedicated PostgreSQL databases, and runs your live application in seconds.
+        </p>
+
+        <!-- Feature Chips -->
+        <div class="flex flex-wrap items-center justify-center gap-2.5">
+          <span class="feature-pill">
+            <mat-icon class="!text-[16px] !w-4 !h-4 text-indigo-400">rocket_launch</mat-icon>
+            Instant Containers
+          </span>
+          <span class="feature-pill">
+            <mat-icon class="!text-[16px] !w-4 !h-4 text-emerald-400">storage</mat-icon>
+            PostgreSQL Autoconfig
+          </span>
+          <span class="feature-pill">
+            <mat-icon class="!text-[16px] !w-4 !h-4 text-cyan-400">visibility</mat-icon>
+            Live Runtime Previews
+          </span>
+        </div>
       </div>
     </div>
+
   </div>
 </div>

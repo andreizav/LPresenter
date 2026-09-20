@@ -14,10 +14,14 @@
       <!-- App content -->
       <div class="main-content-wrap" id="main-content-wrap">
         <!-- Header for side navigation layout -->
-        <app-header-side *ngIf="layoutConf.topbarFixed" [notificPanel]="notificationPanel"></app-header-side>
+        @if (layoutConf.topbarFixed) {
+          <app-header-side [notificPanel]="notificationPanel"></app-header-side>
+        }
 
         <div class="rightside-content-hold" id="rightside-content-hold">
-          <app-header-side *ngIf="!layoutConf.topbarFixed" [notificPanel]="notificationPanel"></app-header-side>
+          @if (!layoutConf.topbarFixed) {
+            <app-header-side [notificPanel]="notificationPanel"></app-header-side>
+          }
 
           <!-- Breadcrumb -->
           <app-breadcrumb></app-breadcrumb>

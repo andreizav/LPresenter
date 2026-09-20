@@ -26,14 +26,14 @@ export class ThemeService {
   private availableThemes: ThemeConfig[] = Object.values(this.themeConfig);
   
   // Signals state
-  private _activeTheme = signal<ThemeConfig>(this.themeConfig[THEME_IDS.NAVY_LIGHT]);
+  private _activeTheme = signal<ThemeConfig>(this.themeConfig[THEME_IDS.NAVY_DARK]);
   public readonly activeTheme = this._activeTheme.asReadonly();
   public readonly isDarkMode = computed(() => this._activeTheme().mode === 'dark');
   public readonly currentThemeId = computed(() => this._activeTheme().id);
   public readonly availableThemesSignal = signal<ThemeConfig[]>(Object.values(this.themeConfig));
 
   // Observable bridge
-  private activeThemeSubject = new BehaviorSubject<ThemeConfig>(this.themeConfig[THEME_IDS.NAVY_LIGHT]);
+  private activeThemeSubject = new BehaviorSubject<ThemeConfig>(this.themeConfig[THEME_IDS.NAVY_DARK]);
   public readonly activeThemeObservable$ = toObservable(this._activeTheme);
   
   constructor(

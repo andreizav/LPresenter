@@ -66,7 +66,7 @@ export class LayoutService {
       useBreadcrumb: true, 
       topbarFixed: false,
       sidebarColor: 'sidebar-dark', // sidebar-dark, sidebar-light
-      matTheme: 'Ltemplate-navy', // Ltemplate-navy, Ltemplate-navy-dark
+      matTheme: 'Ltemplate-navy-dark', // Ltemplate-navy, Ltemplate-navy-dark
       breadcrumb: 'simple', // simple, title
     };
     this.publishLayoutChange(defaultLayout);

@@ -149,7 +149,7 @@ export class JwtAuthService {
     return this.ls.getItem(this.APP_USER);
   }
 
-  private setUserAndToken(token: string | null, user: User | null): void {
+  public setUserAndToken(token: string | null, user: User | null): void {
     this.tokenSignal.set(token);
     this.userSignal.set(user);
     

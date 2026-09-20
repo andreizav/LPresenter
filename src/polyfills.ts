@@ -41,15 +41,6 @@ import 'zone.js';  // Included with Angular CLI.
 
 (window as any).global = window;
 
-// Third party JS imports
-// Page loader
-// import './vendor/pace/pace.min.js';
-// // Charts
-import './vendor/Chart.min.js';
-// // User tour
-// // Rich Text Editor
-// import 'quill';
-
 // import '../node_modules/hammerjs/hammer.js';
 
 /**

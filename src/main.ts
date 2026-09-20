@@ -11,8 +11,6 @@ import { provideCharts, withDefaultRegisterables } from 'ng2-charts';
 import { AppComponent } from './app/app.component';
 import { rootRouterConfig } from './app/app.routing';
 import { environment } from './environments/environment';
-import { InMemoryDataService } from './app/shared/inmemory-db/inmemory-db.service';
-import { HttpClientInMemoryWebApiModule } from 'angular-in-memory-web-api';
 import { RoutePartsService } from './app/shared/services/route-parts.service';
 import { ThemeService } from './app/shared/services/theme.service';
 import { LayoutService } from './app/shared/services/layout.service';
@@ -44,7 +42,6 @@ bootstrapApplication(AppComponent, {
     NavigationService,
     AppConfirmService,
     importProvidersFrom(
-      HttpClientInMemoryWebApiModule.forRoot(InMemoryDataService, { passThruUnknownUrl: true, delay: 200 }),
       TranslateModule.forRoot({
         loader: {
           provide: TranslateLoader,

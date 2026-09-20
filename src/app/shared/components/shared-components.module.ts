@@ -4,7 +4,6 @@ import { TranslateModule } from '@ngx-translate/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { PerfectScrollbarModule } from 'app/shared/components/perfect-scrollbar';
-import { SearchModule } from '../search/search.module';
 import { SharedPipesModule } from '../pipes/shared-pipes.module';
 import { SharedDirectivesModule } from '../directives/shared-directives.module';
 
@@ -29,7 +28,6 @@ import { AppComfirmComponent } from '../services/app-confirm/app-confirm.compone
 import { AppLoaderComponent } from '../services/app-loader/app-loader.component';
 import { ButtonLoadingComponent } from './button-loading/button-loading.component';
 import { LtemplateSidebarComponent, LtemplateSidebarTogglerDirective } from './ltemplate-sidebar/ltemplate-sidebar.component';
-import { BottomSheetShareComponent } from './bottom-sheet-share/bottom-sheet-share.component';
 
 import { LtemplateNotifications2Component } from './ltemplate-notifications2/ltemplate-notifications2.component';
 import { DividerComponent } from './divider/divider.component';
@@ -52,8 +50,7 @@ const standaloneComponents = [
   DividerComponent,
   ButtonLoadingComponent,
   LtemplateSidebarComponent,
-  LtemplateSidebarTogglerDirective,
-  BottomSheetShareComponent
+  LtemplateSidebarTogglerDirective
 ];
 
 @NgModule({
@@ -63,7 +60,6 @@ const standaloneComponents = [
     RouterModule,
     TranslateModule,
     PerfectScrollbarModule,
-    SearchModule,
     SharedPipesModule,
     SharedDirectivesModule,
     ...commonMaterialModules,

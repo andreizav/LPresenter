@@ -7,7 +7,6 @@ import { LayoutService, ILayoutConf } from '../../services/layout.service';
 import { TranslateService } from '@ngx-translate/core';
 import { TranslateModule } from '@ngx-translate/core';
 import { JwtAuthService } from '../../services/auth/jwt-auth.service';
-import { SearchModule } from '../../search/search.module';
 import { Subscription } from 'rxjs';
 
 @Component({

@@ -47,26 +47,26 @@ describe('JwtAuthService', () => {
     expect(service.isLoggedIn()).toBe(true);
   });
 
-  it('should set user and token and update user$ observable', () => {
+  it('should set user and token and update userSignal', () => {
     const mockUser: User = { id: '123', displayName: 'Watson', role: 'SA' };
     const mockToken = 'jwt-token-abc';
 
-    service.setUserAndToken(mockToken, mockUser, true);
+    service.setUserAndToken(mockToken, mockUser);
 
-    expect(service.isAuthenticated).toBe(true);
+    expect(service.isAuthenticated()).toBe(true);
     expect(service.token).toBe(mockToken);
     expect(localStoreSpy.setItem).toHaveBeenCalledWith('JWT_TOKEN', mockToken);
     expect(localStoreSpy.setItem).toHaveBeenCalledWith('Ltemplate_USER', mockUser);
-    expect(service.user$.value).toEqual(mockUser);
+    expect(service.userSignal()).toEqual(mockUser);
   });
 
   it('should clear token and navigate to signin on signout', () => {
     service.signout();
 
-    expect(service.isAuthenticated).toBe(false);
+    expect(service.isAuthenticated()).toBe(false);
     expect(service.token).toBeNull();
-    expect(localStoreSpy.setItem).toHaveBeenCalledWith('JWT_TOKEN', null);
-    expect(localStoreSpy.setItem).toHaveBeenCalledWith('Ltemplate_USER', null);
+    expect(localStoreSpy.removeItem).toHaveBeenCalledWith('JWT_TOKEN');
+    expect(localStoreSpy.removeItem).toHaveBeenCalledWith('Ltemplate_USER');
     expect(routerSpy.navigateByUrl).toHaveBeenCalledWith('sessions/signin');
   });
 });

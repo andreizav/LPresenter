@@ -12,8 +12,6 @@ import {
 } from './shared/components/perfect-scrollbar';
 
 
-import { InMemoryWebApiModule, HttpClientInMemoryWebApiModule } from 'angular-in-memory-web-api';
-import { InMemoryDataService } from './shared/inmemory-db/inmemory-db.service';
 
 import { rootRouterConfig } from './app.routing';
 import { SharedModule } from './shared/shared.module';
@@ -39,7 +37,6 @@ const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
   declarations: [AppComponent],
   bootstrap: [AppComponent],
   imports: [
-    HttpClientInMemoryWebApiModule.forRoot(InMemoryDataService, { passThruUnknownUrl: true, delay: 200 }),
     BrowserModule,
     BrowserAnimationsModule,
     // HttpClientModule,

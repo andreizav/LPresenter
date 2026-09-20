@@ -5,6 +5,7 @@ import { Router, ActivatedRoute } from "@angular/router";
 import { map, catchError } from "rxjs/operators";
 import { User } from "../../models/user.model";
 import { of, BehaviorSubject, throwError, Observable } from "rxjs";
+import { environment } from "environments/environment";
 
 export interface AuthResponse {
   token: string;
@@ -24,7 +25,7 @@ export class JwtAuthService {
   JWT_TOKEN = "JWT_TOKEN";
   APP_USER = "Ltemplate_USER";
 
-  readonly authUrl = "http://localhost:8000/api/auth";
+  readonly authUrl = `${environment.apiURL}/api/auth`;
 
   constructor(
     private ls: LocalStoreService,

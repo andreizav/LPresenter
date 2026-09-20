@@ -1,5 +1,5 @@
 export const config = {
-  apiUrl: 'https://api.ltemplate.dev',
+  apiUrl: 'http://localhost:8000',
   themeLocalStorageKey: 'Ltemplate-theme-id',
   authRoles: {
     sa: ['SA'], // Only Super Admin has access

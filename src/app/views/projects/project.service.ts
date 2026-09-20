@@ -2,6 +2,7 @@ import { Injectable, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, tap } from 'rxjs';
 import { GithubProject, GithubProjectCreate } from '../../shared/models/project.model';
+import { environment } from 'environments/environment';
 
 @Injectable({
   providedIn: 'root'
@@ -9,8 +10,8 @@ import { GithubProject, GithubProjectCreate } from '../../shared/models/project.
 export class ProjectService {
   private http = inject(HttpClient);
 
-  // Exact endpoint per specification
-  readonly apiUrl = 'http://api.localhost/api/projects';
+  // Dynamic API endpoint from environment
+  readonly apiUrl = `${environment.apiURL}/api/projects`;
 
   // Signals-first state management
   projects = signal<GithubProject[]>([]);

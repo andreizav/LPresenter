@@ -55,3 +55,14 @@ core/data/
 
 # Scratch & artifacts
 scratch/
+
+# Zero-Seed & Standard Exclusions
+.env.*
+!.env.example
+*.pem
+*.key
+*cookies*
+*credentials*
+node_modules/
+dist/
+build/
